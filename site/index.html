@@ -24,28 +24,39 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <p class="tag">An owned AI workforce for companies of 100 to 2,000 people</p>
-  <h1>Own your <em>AI workforce.</em></h1>
-  <p class="lede">Sixteen department agent teams. They run on your machines, work from your company's memory, and learn from every approval your people give. If you ever leave, you take all of it with you.</p>
-  <p class="cta"><a class="btn" href="#book">Book a demo</a><a class="btn ghost" href="#how">See how it works</a></p>
+<section class="hero" id="top" data-say="Hi. I work here. You'd own me too.">
+  <div class="pitch">
+    <p class="tag">For companies of 100 to 2,000 people</p>
+    <h1>Own your AI workforce. <em>The deed is in your name.</em></h1>
+    <p class="lede">16 department agent teams. They run on your machines, work from your company's memory and learn from every approval. Leave any day and take all of it.</p>
+    <p class="cta"><a class="btn" href="#book">Book a demo</a><a class="btn ghost" href="#how">See how it works</a></p>
+  </div>
 
   <aside class="deed" aria-label="What you own">
-    <div class="deed-head"><span>Deed of ownership</span><span>sample</span></div>
-    <dl>
-      <div><dt>Models</dt><dd>Your fine-tuned weights</dd></div>
-      <div><dt>Memory</dt><dd>Your company graph</dd></div>
-      <div><dt>Agents</dt><dd>16 teams, your config</dd></div>
-      <div><dt>Audit log</dt><dd>Every call, replayable</dd></div>
-    </dl>
+    <p class="stamp">Yours</p>
+    <h2>Deed of ownership <small>sample</small></h2>
+    <ul>
+      <li>Models <s>EXPORTABLE</s></li>
+      <li>Memory graph <s>EXPORTABLE</s></li>
+      <li>16 agent teams <s>EXPORTABLE</s></li>
+      <li>Audit log <s>EXPORTABLE</s></li>
+    </ul>
+    <p class="meter" aria-hidden="true"><i></i></p>
     <button type="button" class="exit" data-exit>Export everything</button>
     <p class="deed-note" data-exit-note aria-live="polite">The exit button. One click, one bundle.</p>
   </aside>
+
+  <dl class="facts">
+    <div><dt>16</dt><dd>department agent teams</dd></div>
+    <div><dt>9</dt><dd>things a copilot won't give you</dd></div>
+    <div><dt>4</dt><dd>things in the export: models, memory, agents, audit log</dd></div>
+    <div><dt>1</dt><dd>click to leave with all of it</dd></div>
+  </dl>
 </section>
 
-<section id="how" class="band">
+<section id="how" class="band" data-say="One graph, one router, one loop. That's the trick.">
   <h2><span class="n">01</span>How it works</h2>
-  <div class="cols3">
+  <div class="cols3 steps">
     <article>
       <h3>Memory graph</h3>
       <p>Your documents, people, deals, policies and decisions become one graph. Every agent reads from it and cites it.</p>
@@ -56,7 +67,7 @@
     </article>
     <article>
       <h3>Learning loop</h3>
-      <p>Each approve, edit or reject becomes training data. Your own models are fine-tuned on it and promoted only when an eval on held-out work shows they do at least as well as Claude. Until then the job stays on Claude.</p>
+      <p>Each approve, edit or reject becomes training data. Your own models are promoted only when an eval on held-out work shows they do at least as well as Claude. Until then the job stays on Claude.</p>
     </article>
   </div>
   <p class="label">The 16 teams</p>
@@ -65,8 +76,31 @@
   </ul>
 </section>
 
-<section id="features" class="band">
-  <h2><span class="n">02</span>Nine things you won't get from a copilot</h2>
+<section id="router" class="console" data-say="Green stays home. Amber asked the filter first.">
+  <div class="console-copy">
+    <h2><span class="n">02</span>Every call, routed and logged</h2>
+    <p>The router decides where each task runs, and writes down why.</p>
+    <ul class="legend">
+      <li><b class="local">local</b>Stays on your machines.</li>
+      <li><b class="claude">claude</b>Sent out only after the privacy filter.</li>
+      <li><b>logged</b>Every line is kept and replayable.</li>
+    </ul>
+  </div>
+  <div class="term" aria-label="Sample router log">
+    <p class="cmd">$ ownwork router --live <small>sample data</small></p>
+    <ol class="feed">
+      <li><span>finance/invoice-77</span><span class="local">local</span><span>pii=blocked</span></li>
+      <li><span>legal/nda-review</span><span class="claude">claude</span><span>filtered</span></li>
+      <li><span>hr/policy-query</span><span class="local">local</span><span>trust 0.91</span></li>
+      <li><span>support/ticket-4412</span><span class="local">local</span><span>trust 0.88</span></li>
+      <li><span>sales/renewal-brief</span><span class="claude">claude</span><span>filtered</span></li>
+      <li><span>it/access-request</span><span class="local">local</span><span>pii=blocked</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="band" data-say="Nine things. I counted twice.">
+  <h2><span class="n">03</span>Nine things you won't get from a copilot</h2>
   <ol class="features">
     <li><h3>Earned autonomy</h3><p>Each agent has a trust score. It moves from watch to draft to act only as your people approve its work.</p></li>
     <li><h3>Privacy routing</h3><p>Set per department. Every call keeps proof of where it went and what was filtered.</p></li>
@@ -80,27 +114,29 @@
   </ol>
 </section>
 
-<section id="ownership" class="band dark">
-  <h2><span class="n">03</span>Security and ownership</h2>
-  <div class="cols3">
-    <article>
-      <h3>Exit button</h3>
-      <p>The bundle holds your models, memory graph, agent definitions and full audit log, in open formats. Vendor lock-in is not part of the deal.</p>
-    </article>
-    <article>
-      <h3>Audit log</h3>
-      <p>Every prompt, route, memory read, edit and approval is logged. Replay any task, with the reason for every step.</p>
-    </article>
-    <article>
-      <h3>Privacy routing</h3>
-      <p>Sensitive data stays on local models. Anything sent to Claude passes a privacy filter first, and the filter result is logged.</p>
-    </article>
+<section id="ownership" class="band" data-say="Yes, you can leave. Take everything.">
+  <h2><span class="n">04</span>Security and ownership</h2>
+  <div class="charter">
+    <div class="cols3">
+      <article>
+        <h3><span>§1</span>Exit button</h3>
+        <p>The bundle holds your models, memory graph, agent definitions and full audit log, in open formats. Vendor lock-in is not part of the deal.</p>
+      </article>
+      <article>
+        <h3><span>§2</span>Audit log</h3>
+        <p>Every prompt, route, memory read, edit and approval is logged. Replay any task, with the reason for every step.</p>
+      </article>
+      <article>
+        <h3><span>§3</span>Privacy routing</h3>
+        <p>Sensitive data stays on local models. Anything sent to Claude passes a privacy filter first, and the filter result is logged.</p>
+      </article>
+    </div>
+    <p class="signed">Installed on your machines. Your data does not train anyone else's model.</p>
   </div>
-  <p class="fine">Installed on your machines. Your data does not train anyone else's model.</p>
 </section>
 
-<section id="pricing" class="band">
-  <h2><span class="n">04</span>Pricing <small>indicative, not a quote</small></h2>
+<section id="pricing" class="band" data-say="Indicative. The real number comes after a call.">
+  <h2><span class="n">05</span>Pricing <small class="stamp flat">indicative, not a quote</small></h2>
   <div class="cols3 price">
     <article>
       <p class="label">Setup</p>
@@ -121,8 +157,8 @@
   <p class="fine">Prices are indicative and change with company size and scope. Final price comes after a scoping call.</p>
 </section>
 
-<section id="demo" class="band">
-  <h2><span class="n">05</span>Demo</h2>
+<section id="demo" class="band" data-say="Claude beat our model in this run. We left that in.">
+  <h2><span class="n">06</span>Demo</h2>
   <p class="fine top">Screenshots from a local run on the sample company, Harbor &amp; Pine Logistics (fictional).</p>
   <div class="shots">
     <figure><img src="img/inbox.png" alt="Approval inbox" width="1200" height="750"><figcaption>Approval inbox</figcaption></figure>
@@ -134,8 +170,18 @@
   </div>
 </section>
 
-<section id="book" class="band book">
-  <h2><span class="n">06</span>Book a demo</h2>
+<section id="faq" class="band" data-say="Ask the awkward ones. Those are my favourite.">
+  <h2><span class="n">07</span>Four fair questions</h2>
+  <div class="faq">
+    <details open><summary>Can we really leave?</summary><p>Yes. The exit button exports your models, memory graph, agent definitions and audit log as one bundle, in open formats.</p></details>
+    <details><summary>Where does our data go?</summary><p>Private and routine work stays on local open models on your machines. Anything sent to Claude passes a privacy filter first, and the result is logged.</p></details>
+    <details><summary>When does our own model take over a job?</summary><p>Only when an eval on held-out work shows it does at least as well as Claude. In the demo run Claude stayed ahead, so the job stayed on Claude.</p></details>
+    <details><summary>Is the price fixed?</summary><p>No. The ranges above are indicative. The final price comes after a scoping call.</p></details>
+  </div>
+</section>
+
+<section id="book" class="band book" data-say="A person replies. I only watch the form.">
+  <h2><span class="n">08</span>Book a demo</h2>
   <form id="demo-form" action="/api/demo" method="post" novalidate>
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -156,5 +202,7 @@
   <span>Ownwork</span>
   <span>Runs on Trinity, an open-source runtime (Apache 2.0), used under its licence. Not written by Ownwork.</span>
 </footer>
+
+<div class="bot" aria-hidden="true"><p class="say"></p><i></i></div>
 </body>
 </html>
