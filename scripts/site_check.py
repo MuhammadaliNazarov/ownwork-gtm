@@ -109,7 +109,7 @@ def check_rules():
     chips = re.search(r'<ul class="chips">(.*?)</ul>', page, re.S)
     if not chips or chips.group(1).count('<li>') != 16:
         fail('index.html: the team list must show exactly 16 chips')
-    if 'indicative' not in page.split('id="pricing"')[1].split('</section>')[0]:
+    if 'indicative' not in page.partition('id="pricing"')[2].split('</section>')[0]:
         fail('index.html: pricing must stay marked indicative')
     for needed in ('data-exit', 'data-exit-note', 'name="website"', 'class="bot"'):
         if needed not in page:

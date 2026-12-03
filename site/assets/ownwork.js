@@ -30,8 +30,9 @@ const flash = async (name, ms) => {
 const cheer = (text) => { speak(text); flash('happy', 1800); };
 
 inView(document.querySelectorAll('[data-say]'), '-45% 0px -45% 0px', (entry) => {
-  const quietStart = scrollY === 0 && innerWidth < 900;  // on a phone the first bubble would cover the deed
-  if (entry.isIntersecting && !quietStart) speak(entry.target.dataset.say);
+  if (!entry.isIntersecting) return;
+  if (entry.target.id === 'top' && innerWidth < 900) bubble.classList.remove('on');  // on a phone it would cover the deed
+  else speak(entry.target.dataset.say);
 });
 if (!calm) {
   addEventListener('pointermove', (event) => {
