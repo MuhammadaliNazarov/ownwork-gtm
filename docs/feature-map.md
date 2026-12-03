@@ -6,14 +6,22 @@ Two things live in this repo. The Ownwork sales site is first; the CTM CRM follo
 
 | I want to… | Where | What I can verify |
 | --- | --- | --- |
-| See the pitch | `/` Own your AI workforce | `npm test` checks every link, anchor and image on the page. |
+| See the pitch | `/` Own your AI workforce | A paper "deed of ownership" lists Models, Memory graph, 16 agent teams and Audit log as exportable, with a red YOURS stamp. `npm test` checks every link, anchor and image. |
+| Try leaving | Export everything, on the deed | The four lines turn to PACKED one by one and a sample bundle is named. Nothing is downloaded. |
 | Understand how it works | How it works | Memory graph, model router, learning loop and the 16 teams. |
+| Watch the router | Every call, routed and logged | A sample log types in, then streams: green for local, amber for Claude after the filter. |
 | See what's different | Nine features | Earned autonomy, privacy routing, exit button, playbooks, ROI ledger, replay, Monday briefing, org-chart mirror, shadow mode. |
 | See what I own | Security and ownership | Exit button, audit log, privacy routing. |
-| See prices | Pricing | Indicative setup, managed and fine-tuned models prices, marked as not a quote. |
+| See prices | Pricing | Indicative setup, managed and fine-tuned models prices, stamped as not a quote. |
 | Look at the product | Demo | Six image slots in `site/img/`: inbox, departments, graph, router-log, eval, roi. Replace the placeholder PNGs with the same names. |
+| Get straight answers | Four fair questions | Leaving, where data goes, when your own model takes over, whether the price is fixed. |
 | Ask for a demo | Book a demo form | Posts to `api/demo.py`. It validates and stores the request. It never emails anyone. |
+| Meet the robot | Bottom right corner | A round robot looks toward the pointer, blinks, and says one short line per section. With reduced motion on it stays still. |
 | See the site as a picture | `proof/site.png`, `proof/site-mobile.png` | Written by `python3 scripts/site_check.py`. |
+
+The site check also fails on: Opson or Expedite wording, Trinity named outside the footer, a remote asset in the CSS, a team list that is not 16 chips, pricing not marked indicative, or robot files over 300 KB.
+
+Robot: `scripts/make_robot.py` renders six poses in Blender (`Blender -b -P scripts/make_robot.py -- <dir>`), `scripts/pack_robot.py <dir>` joins them into `site/assets/robot.webp`.
 
 Pitch material: `pitch/EXPERTS.md` (for consultants), `pitch/targets.csv` (50 public targets), `pitch/outreach.md` (drafts, all unsent), `pitch/PREVIEW.md` (preview link).
 
