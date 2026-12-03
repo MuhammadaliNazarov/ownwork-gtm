@@ -9,7 +9,7 @@ You sell the outcome and run the rollout. We provide the product and the enginee
 
 ## Why "own it" beats a SaaS copilot
 - **They keep it.** Models, memory, agents and audit log belong to the client. A copilot subscription leaves them with nothing when it ends.
-- **It gets better on their data.** Fine-tuned models are promoted only when evals show they win.
+- **It gets better on their data.** Fine-tuned models are promoted only when an eval on held-out work shows they do at least as well as Claude. Until then the job stays on Claude.
 - **Compliance can say yes.** Per-department privacy routing, with proof for every call, and replay for auditors.
 - **Trust is earned.** Agents go from watch to draft to act only as the client's people approve their work. Shadow mode lets them compare before going live.
 

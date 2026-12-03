@@ -79,9 +79,9 @@ def process(body, content_type, path=None):
         return 400, {'error': 'Name, company and a valid email are required.'}
     clean['receivedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     line = json.dumps(clean)
+    print('DEMO_REQUEST', line, flush=True)  # first, so the log keeps the lead even if the disk write fails
     with (path or store_path()).open('a', encoding='utf-8') as out:
         out.write(line + '\n')
-    print('DEMO_REQUEST', line, flush=True)
     return 200, {'message': 'Request recorded. We reply by hand. Nothing is emailed automatically.'}
 
 
