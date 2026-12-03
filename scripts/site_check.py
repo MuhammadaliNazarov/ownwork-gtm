@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 IMAGES = ['inbox', 'departments', 'graph', 'router-log', 'eval', 'roi']
 SECTIONS = ['how', 'features', 'ownership', 'pricing', 'demo', 'book']
+ROBOT_BUDGET = 300_000  # bytes, for every site/assets/robot* file together
 errors = []
 
 
@@ -78,6 +79,7 @@ def check_static():
             for name in IMAGES:
                 if f'img/{name}.png' not in text:
                     fail(f'index.html: demo does not reference img/{name}.png')
+    check_rules()
     for name in IMAGES:
         image = SITE / 'img' / f'{name}.png'
         if not image.is_file() or image.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n':
@@ -91,6 +93,32 @@ def check_static():
         fail('vercel.json: outputDirectory must be "site" so / serves the site')
     if '/site' not in (ROOT / '.vercelignore').read_text():
         fail('.vercelignore does not upload site/')
+
+
+def check_rules():
+    page = (SITE / 'index.html').read_text()
+    css = (SITE / 'assets' / 'ownwork.css').read_text()
+    everything = page + css + (SITE / 'assets' / 'ownwork.js').read_text()
+    for word in ('opson', 'expedite'):
+        if word in everything.lower():
+            fail(f'site mentions "{word}": Ownwork copy must not use that wording')
+    if 'Trinity' in page.split('<footer>')[0] or 'Trinity' not in page:
+        fail('index.html: Trinity is credited once, in the footer, as the runtime and nowhere else')
+    if re.search(r'url\(\s*["\']?(https?:)?//', css):
+        fail('ownwork.css loads a remote asset: keep every url() inside site/')
+    chips = re.search(r'<ul class="chips">(.*?)</ul>', page, re.S)
+    if not chips or chips.group(1).count('<li>') != 16:
+        fail('index.html: the team list must show exactly 16 chips')
+    if 'indicative' not in page.split('id="pricing"')[1].split('</section>')[0]:
+        fail('index.html: pricing must stay marked indicative')
+    for needed in ('data-exit', 'data-exit-note', 'name="website"', 'class="bot"'):
+        if needed not in page:
+            fail(f'index.html: {needed} is missing')
+    robot = sorted((SITE / 'assets').glob('robot*'))
+    if not robot or sum(f.stat().st_size for f in robot) > ROBOT_BUDGET:
+        fail(f'site/assets/robot*: need the mascot sprite, under {ROBOT_BUDGET} bytes in total')
+    if 'prefers-reduced-motion' not in css:
+        fail('ownwork.css: motion must respect prefers-reduced-motion')
 
 
 def serve(demo):

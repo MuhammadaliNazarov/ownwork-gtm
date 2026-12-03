@@ -23,6 +23,9 @@ for (const [name, viewport] of [['site', {width: 1440, height: 900}], ['site-mob
     await page.click('button[type=submit]');
     await page.waitForFunction(() => document.getElementById('form-status').classList.contains('ok'));
   }
+  await page.locator('.term').scrollIntoViewIfNeeded();
+  await page.waitForSelector('.term.done');  // the router log has finished typing, so the shot shows whole lines
+  await page.evaluate(() => scrollTo({top: 0, behavior: 'instant'}));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   if (overflow) problems.push(name + ': horizontal overflow');
   await page.screenshot({path: `proof/${name}.png`, fullPage: true});
