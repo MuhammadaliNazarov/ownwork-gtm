@@ -1,0 +1,54 @@
+test_browser_assets_use_local_modules (test_boundaries.BoundaryTests.test_browser_assets_use_local_modules) ... ok
+test_local_workspace_runs_without_the_postgres_driver (test_boundaries.BoundaryTests.test_local_workspace_runs_without_the_postgres_driver) ... ok
+test_runtime_imports_and_package_manifest_are_dependency_free (test_boundaries.BoundaryTests.test_runtime_imports_and_package_manifest_are_dependency_free) ... ok
+test_store_is_independent_of_http_ui_and_fixtures (test_boundaries.BoundaryTests.test_store_is_independent_of_http_ui_and_fixtures) ... ok
+test_uploads_are_an_allowlist (test_boundaries.BoundaryTests.test_uploads_are_an_allowlist) ... ok
+test_cross_origin_posts_are_refused (test_cloud.CloudTests.test_cross_origin_posts_are_refused) ... ok
+test_demo_starts_with_sample_data_once_and_accepts_changes (test_cloud.CloudTests.test_demo_starts_with_sample_data_once_and_accepts_changes) ... /Users/muhammadali/.claude/jobs/be2a5558/tmp/venv/lib/python3.14/site-packages/psycopg/_connection_base.py:149: ResourceWarning: <psycopg.Connection object at 0x10b6ab020> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+ok
+test_missing_or_local_database_fails_closed (test_cloud.CloudTests.test_missing_or_local_database_fails_closed) ... ok
+test_only_the_interface_is_served (test_cloud.CloudTests.test_only_the_interface_is_served) ... ok
+test_boundaries_and_errors (test_http.HttpTests.test_boundaries_and_errors) ... ok
+test_normal_http_entry_points (test_http.HttpTests.test_normal_http_entry_points) ... ok
+test_shared_stages_preserve_history_and_acquire_project_owners (test_migration.MigrationTests.test_shared_stages_preserve_history_and_acquire_project_owners) ... ok
+test_concurrent_initialization_creates_one_project (test_postgres.PostgresWorkspaceTests.test_concurrent_initialization_creates_one_project) ... ok
+test_concurrent_retries_record_one_payment_and_one_automation_run (test_postgres.PostgresWorkspaceTests.test_concurrent_retries_record_one_payment_and_one_automation_run) ... ok
+test_concurrent_stale_saves_accept_exactly_one (test_postgres.PostgresWorkspaceTests.test_concurrent_stale_saves_accept_exactly_one) ... ok
+test_empty_and_persistence (test_postgres.PostgresWorkspaceTests.test_empty_and_persistence) ... ok
+test_invalid_commands_roll_back (test_postgres.PostgresWorkspaceTests.test_invalid_commands_roll_back) ... ok
+test_payments_are_customer_owned_positive_and_audited (test_postgres.PostgresWorkspaceTests.test_payments_are_customer_owned_positive_and_audited) ... ok
+test_retries_stage_entry_disabled_and_reentry (test_postgres.PostgresWorkspaceTests.test_retries_stage_entry_disabled_and_reentry) ... ok
+test_schema_rejects_cross_project_links (test_postgres.PostgresWorkspaceTests.test_schema_rejects_cross_project_links) ... ok
+test_stage_config_archive_notes_and_idempotency (test_postgres.PostgresWorkspaceTests.test_stage_config_archive_notes_and_idempotency) ... ok
+test_stage_customization_is_local (test_postgres.PostgresWorkspaceTests.test_stage_customization_is_local) ... ok
+test_stage_ownership_and_stale_actions (test_postgres.PostgresWorkspaceTests.test_stage_ownership_and_stale_actions) ... ok
+test_empty_and_persistence (test_store.WorkspaceTests.test_empty_and_persistence) ... ok
+test_invalid_commands_roll_back (test_store.WorkspaceTests.test_invalid_commands_roll_back) ... ok
+test_payments_are_customer_owned_positive_and_audited (test_store.WorkspaceTests.test_payments_are_customer_owned_positive_and_audited) ... ok
+test_retries_stage_entry_disabled_and_reentry (test_store.WorkspaceTests.test_retries_stage_entry_disabled_and_reentry) ... ok
+test_schema_rejects_cross_project_links (test_store.WorkspaceTests.test_schema_rejects_cross_project_links) ... ok
+test_stage_config_archive_notes_and_idempotency (test_store.WorkspaceTests.test_stage_config_archive_notes_and_idempotency) ... ok
+test_stage_customization_is_local (test_store.WorkspaceTests.test_stage_customization_is_local) ... ok
+test_stage_ownership_and_stale_actions (test_store.WorkspaceTests.test_stage_ownership_and_stale_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 1.772s
+
+OK
+✔ every destination renders an empty workspace without fixture content (10.802625ms)
+✔ overview and reports use current active value and task status within project scope (1.016834ms)
+✔ record and task filters match the selected status, project and text (0.665708ms)
+✔ creation forms, stage settings and task record choices are scoped (0.643167ms)
+✔ user content is escaped and cents remain exact when displayed (0.139917ms)
+✔ direct record routes, record choices and stage controls respect project scope (0.11625ms)
+✔ sources, month and all-time receipts, voids and deal values are independent (0.9065ms)
+✔ all-project stage performance identifies the owner of each stage (0.179292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.237125

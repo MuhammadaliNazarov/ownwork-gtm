@@ -1,0 +1,8 @@
+PASS The demo opens with sample projects ['CTM', 'Prism Field Studio', 'Mosaic Market', 'Synthetic second project'].
+PASS A POST from another website returns 403.
+PASS A new project gets its own five stages.
+PASS Six simultaneous edits of one version: one saved, five rejected as stale [200, 409, 409, 409, 409, 409].
+PASS Eight retries of the same move and payment all succeed.
+PASS Retries produced 1 automation run and 1 payment.
+PASS Moving to Won converts the lead to a Customer.
+PASS Voiding the payment from another project is refused.

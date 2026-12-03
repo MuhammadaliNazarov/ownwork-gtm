@@ -1,0 +1,17 @@
+{
+  "source": "Invented proof workspace",
+  "projects": 3,
+  "active_records": 8,
+  "open_pipeline_usd": 17600.0,
+  "won_value_usd": 13850.0,
+  "receipt_month": "2026-11",
+  "received_this_month_usd": 225.0,
+  "received_all_time_usd": 325.0,
+  "voided_entries": 1,
+  "open_follow_ups": 4,
+  "automation_outcomes": [
+    "Created task",
+    "Skipped · disabled"
+  ],
+  "activity_events": 23
+}

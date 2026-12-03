@@ -1,0 +1,11 @@
+CTM opens fresh with an empty pipeline.
+Lead entry, source search, stage movement and linked automation task.
+Stale edits in a second tab are rejected without reversing a stage change.
+Won lead converts to a Customer.
+Disabling a rule records a skipped run without duplicating the task.
+Reports and follow-up state survive reload.
+Payment entry persists, appears in cash receipts, and can be voided while preserving won value.
+A second project cannot open a direct CTM record URL.
+Creating a record for another project switches to its CRM list.
+Mobile overview fits a 390 px viewport.
+No page errors or external browser requests.

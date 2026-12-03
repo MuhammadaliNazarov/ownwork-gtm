@@ -1,0 +1,14 @@
+Production https://ctm-gtm.vercel.app, demo mode, captured 2026-11-27T21:09:50Z with read-only requests
+GET / -> 200
+GET /app.js -> 200
+GET /api/workspace -> 200
+GET /server.py -> 404 (source and local files are not served)
+GET /crm/schema.sql -> 404 (source and local files are not served)
+GET /.local/workspace.sqlite3 -> 404 (source and local files are not served)
+GET /README.md -> 404 (source and local files are not served)
+sample workspace: {'projects': 3, 'stages': 15, 'records': 8, 'tasks': 5, 'rules': 2, 'runs': 2, 'activity': 23, 'payments': 3}
+POST from another website -> 403
+opened without a key at /
+sidebar: Demo workspace · Invented sample data
+projects: All projects, CTM, Prism Field Studio, Mosaic Market
+page errors: 0

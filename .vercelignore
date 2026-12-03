@@ -1,0 +1,15 @@
+# Upload only what the hosted workspace runs. Everything else (.local databases, proof output,
+# tests, scripts, docs, secrets, .env files) stays on this computer.
+/*
+!/api
+!/cloud
+!/crm
+!/demo
+!/web
+!/public
+!/server.py
+!/requirements.txt
+!/vercel.json
+**/__pycache__
+**/*.pyc
+**/.env*

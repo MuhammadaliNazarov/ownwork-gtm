@@ -1,0 +1,24 @@
+Production deployment dpl_3sQKuS7g515z2W6aSqEEv6wpB4yc source files
+/src/api/index.py
+/src/cloud/__init__.py
+/src/cloud/handler.py
+/src/crm/__init__.py
+/src/crm/database.py
+/src/crm/postgres.py
+/src/crm/schema.sql
+/src/crm/schema_postgres.sql
+/src/crm/store.py
+/src/demo/__init__.py
+/src/demo/sample.py
+/src/public/robots.txt
+/src/requirements.txt
+/src/server.py
+/src/vercel.json
+/src/web/app.js
+/src/web/forms.js
+/src/web/index.html
+/src/web/mark.svg
+/src/web/screens.js
+/src/web/styles.css
+/src/web/ui.js
+/out/api/index

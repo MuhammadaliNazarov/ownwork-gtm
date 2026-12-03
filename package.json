@@ -1,0 +1,11 @@
+{
+  "name": "ctm-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 server.py",
+    "test": "python3 -m unittest discover -s tests -v && node --test tests/views.test.mjs",
+    "cloud-check": "python3 scripts/cloud_check.py",
+    "proof": "python3 scripts/proof.py"
+  }
+}
