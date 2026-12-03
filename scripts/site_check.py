@@ -11,9 +11,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
-from functools import partial
 from html.parser import HTMLParser
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
@@ -97,25 +95,9 @@ def check_static():
 
 def serve(demo):
     store = Path(tempfile.mkdtemp(prefix='ownwork-demo-')) / 'requests.jsonl'
-
-    class Site(SimpleHTTPRequestHandler):
-        def log_message(self, *args):
-            pass
-
-        def do_POST(self):
-            if self.path != '/api/demo':
-                self.send_error(404)
-                return
-            body = self.rfile.read(int(self.headers.get('Content-Length') or 0))
-            status, payload = demo.process(body, self.headers.get('Content-Type', ''), store)
-            out = json.dumps(payload).encode()
-            self.send_response(status)
-            self.send_header('Content-Type', 'application/json')
-            self.send_header('Content-Length', str(len(out)))
-            self.end_headers()
-            self.wfile.write(out)
-
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=str(SITE)))
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from serve_site import make_server
+    server = make_server(0, store, quiet=True)
     Thread(target=server.serve_forever, daemon=True).start()
     return server, store
 

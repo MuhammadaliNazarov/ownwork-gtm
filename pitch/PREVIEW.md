@@ -1,10 +1,13 @@
-# Vercel preview
+# Preview
 
-**Status: no working preview.** `vercel deploy` (preview, never `--prod`) uploaded but Vercel marked it **Blocked**:
-"the commit author doesn't have permission to create deployments for this project."
+**Local only.** Vercel is not used for now.
 
-- Blocked deployment: https://ctm-4nwuk5ta4-muhammadalinazarov.vercel.app (returns a Vercel login redirect)
-- Production `ctm-gtm.vercel.app` was not touched.
-- Fix for Ali: set the git author email on this repo to the one on the Vercel account (or add it to the Vercel team), then run `vercel deploy` again from the repo root.
-- Local run instead: `python3 -m http.server -d site 8000`, or see `proof/site.png`.
-- Routing on deploy: `/` is the site (`outputDirectory: site`), `/api/demo` is the demo form function, every other path falls through to the CTM app, whose start page is `/crm`.
+```bash
+python3 scripts/serve_site.py
+```
+
+Opens http://127.0.0.1:8000. The demo form works: requests are saved to `.local/demo-requests.jsonl` and nothing is emailed.
+
+Picture of the site: `proof/site.png` (desktop), `proof/site-mobile.png`.
+
+Later, on Vercel: `/` is the site (`outputDirectory: site`), `/api/demo` is the form function, other paths fall through to the CTM app (start page `/crm`). A first preview deploy was blocked because the git author is not allowed on the Vercel project.
