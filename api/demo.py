@@ -21,6 +21,34 @@ def store_path():
     return base / 'demo-requests.jsonl'
 
 
+def body_length(header):
+    """Content-Length as a safe read size, or None when it is missing, not a number, negative or too large."""
+    try:
+        length = int(header or 0)
+    except ValueError:
+        return None
+    return length if 0 <= length <= MAX_BYTES else None
+
+
+def same_origin(headers):
+    """Browsers send Origin on POST. Refuse a form posted from another site; allow tools that send none."""
+    origin = headers.get('Origin')
+    if not origin:
+        return True
+    from urllib.parse import urlparse
+    return urlparse(origin).netloc == headers.get('Host', '')
+
+
+def respond(headers, rfile):
+    """Shared by the Vercel function and the local preview server. Returns (status, json-able dict)."""
+    if not same_origin(headers):
+        return 403, {'error': 'Requests from other sites are not accepted.'}
+    length = body_length(headers.get('Content-Length'))
+    if length is None:
+        return 413, {'error': 'Request too large or missing its length.'}
+    return process(rfile.read(length), headers.get('Content-Type', ''))
+
+
 def process(body, content_type, path=None):
     """Return (status, json-able dict)."""
     if len(body) > MAX_BYTES:
@@ -37,7 +65,9 @@ def process(body, content_type, path=None):
         return 400, {'error': 'Could not read the request.'}
     if data.get('website'):  # honeypot: pretend success
         return 200, {'message': 'Thanks. We will reply by hand.'}
-    clean = {key: str(data.get(key, '')).strip()[:1000] for key in FIELDS}
+    if any(not isinstance(data.get(key, ''), str) for key in FIELDS):
+        return 400, {'error': 'Every field must be text.'}
+    clean = {key: data.get(key, '').strip()[:1000] for key in FIELDS}
     if not clean['name'] or not clean['company'] or not EMAIL.match(clean['email']):
         return 400, {'error': 'Name, company and a valid email are required.'}
     clean['receivedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -50,8 +80,7 @@ def process(body, content_type, path=None):
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        length = int(self.headers.get('Content-Length') or 0)
-        status, payload = process(self.rfile.read(min(length, MAX_BYTES + 1)), self.headers.get('Content-Type', ''))
+        status, payload = respond(self.headers, self.rfile)
         body = json.dumps(payload).encode()
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')

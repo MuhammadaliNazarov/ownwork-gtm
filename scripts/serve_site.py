@@ -32,8 +32,16 @@ def make_server(port, store=None, quiet=False):
             if self.path != '/api/demo':
                 self.send_error(404)
                 return
-            body = self.rfile.read(min(int(self.headers.get('Content-Length') or 0), demo.MAX_BYTES + 1))
-            status, payload = demo.process(body, self.headers.get('Content-Type', ''), store)
+            if self.headers.get('Host', '').split(':')[0] not in ('127.0.0.1', 'localhost'):
+                self.send_error(403)  # local preview only: refuse requests that name another host
+                return
+            length = demo.body_length(self.headers.get('Content-Length'))
+            if not demo.same_origin(self.headers):
+                status, payload = 403, {'error': 'Requests from other sites are not accepted.'}
+            elif length is None:
+                status, payload = 413, {'error': 'Request too large or missing its length.'}
+            else:
+                status, payload = demo.process(self.rfile.read(length), self.headers.get('Content-Type', ''), store)
             out = json.dumps(payload).encode()
             self.send_response(status)
             self.send_header('Content-Type', 'application/json')
