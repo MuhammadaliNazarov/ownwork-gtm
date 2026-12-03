@@ -3,13 +3,14 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "public",
+  "outputDirectory": "site",
   "regions": ["iad1"],
   "functions": {
     "api/index.py": {
       "includeFiles": "{web/**,crm/*.sql}",
       "maxDuration": 15
-    }
+    },
+    "api/demo.py": { "maxDuration": 10 }
   },
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
 }

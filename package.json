@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "python3 server.py",
-    "test": "python3 -m unittest discover -s tests -v && node --test tests/views.test.mjs",
+    "test": "python3 -m unittest discover -s tests -v && node --test tests/views.test.mjs && python3 scripts/site_check.py",
     "cloud-check": "python3 scripts/cloud_check.py",
     "proof": "python3 scripts/proof.py"
   }
