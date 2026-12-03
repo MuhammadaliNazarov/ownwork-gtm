@@ -23,8 +23,10 @@ def store_path():
 
 def body_length(header):
     """Content-Length as a safe read size, or None when it is missing, not a number, negative or too large."""
+    if header is None or not str(header).strip():
+        return None
     try:
-        length = int(header or 0)
+        length = int(header)
     except ValueError:
         return None
     return length if 0 <= length <= MAX_BYTES else None
@@ -39,14 +41,19 @@ def same_origin(headers):
     return urlparse(origin).netloc == headers.get('Host', '')
 
 
-def respond(headers, rfile):
-    """Shared by the Vercel function and the local preview server. Returns (status, json-able dict)."""
-    if not same_origin(headers):
-        return 403, {'error': 'Requests from other sites are not accepted.'}
-    length = body_length(headers.get('Content-Length'))
-    if length is None:
-        return 413, {'error': 'Request too large or missing its length.'}
-    return process(rfile.read(length), headers.get('Content-Type', ''))
+def respond(headers, rfile, path=None):
+    """Shared by the Vercel function and the local preview server. Returns (status, json-able dict).
+    Never raises: anything unexpected becomes a 500 with a plain message, so the client always gets JSON."""
+    try:
+        if not same_origin(headers):
+            return 403, {'error': 'Requests from other sites are not accepted.'}
+        length = body_length(headers.get('Content-Length'))
+        if length is None:
+            return 413, {'error': 'Request too large or missing its length.'}
+        return process(rfile.read(length), headers.get('Content-Type', ''), path)
+    except Exception as error:  # noqa: BLE001 - last resort, logged
+        print('DEMO_ERROR', type(error).__name__, flush=True)
+        return 500, {'error': 'Could not record the request. Please try again later.'}
 
 
 def process(body, content_type, path=None):
@@ -59,7 +66,7 @@ def process(body, content_type, path=None):
         else:
             from urllib.parse import parse_qsl
             data = dict(parse_qsl(body.decode('utf-8')))
-    except (ValueError, UnicodeError):
+    except (ValueError, UnicodeError, RecursionError):
         return 400, {'error': 'Could not read the request.'}
     if not isinstance(data, dict):
         return 400, {'error': 'Could not read the request.'}

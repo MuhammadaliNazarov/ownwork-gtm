@@ -1,10 +1,11 @@
 // Screenshots the site (desktop and mobile) and submits the demo form once. Run by site_check.py.
-import {mkdir} from 'node:fs/promises';
+import {mkdir, rm} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.CTM_PLAYWRIGHT || 'playwright');
 const url = process.env.SITE_URL;
 await mkdir('proof', {recursive: true});
+for (const shot of ['site.png', 'site-mobile.png']) await rm('proof/' + shot, {force: true});  // a failed run leaves no stale proof
 const browser = await chromium.launch();
 const problems = [];
 for (const [name, viewport] of [['site', {width: 1440, height: 900}], ['site-mobile', {width: 390, height: 844}]]) {

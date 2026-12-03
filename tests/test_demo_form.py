@@ -21,6 +21,17 @@ class DemoForm(unittest.TestCase):
         for header in ('abc', '-1', str(demo.MAX_BYTES + 1)):
             self.assertIsNone(demo.body_length(header), header)
         self.assertEqual(demo.body_length('10'), 10)
+        self.assertIsNone(demo.body_length(None))
+        self.assertEqual(demo.respond({'Content-Type': 'application/json'}, io.BytesIO(b''))[0], 413)
+
+    def test_deep_json_and_server_errors_still_answer_in_json(self):
+        deep = b'[' * 4000 + b']' * 4000
+        self.assertEqual(demo.process(deep, 'application/json', self.store)[0], 400)
+        body = json.dumps(GOOD).encode()
+        headers = {'Content-Length': str(len(body)), 'Content-Type': 'application/json'}
+        status, payload = demo.respond(headers, io.BytesIO(body), Path('/nonexistent-dir/requests.jsonl'))
+        self.assertEqual(status, 500)
+        self.assertIn('error', payload)
 
     def test_cross_site_posts_are_refused(self):
         body = json.dumps(GOOD).encode()

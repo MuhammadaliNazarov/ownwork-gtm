@@ -7,7 +7,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (sending) return;  // one request at a time, so a double click can't record two leads
   const data = Object.fromEntries(new FormData(form));
-  if (!data.name.trim() || !data.company.trim() || !/^\S+@\S+\.\S+$/.test(data.email)) {
+  if (!data.name.trim() || !data.company.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
     say('Add your name, company and a valid work email.', 'err');
     return;
   }
@@ -16,14 +16,7 @@ form.addEventListener('submit', async (event) => {
   try {
     res = await fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
   } catch (error) {
-    try {
-      const saved = JSON.parse(localStorage.getItem('ownwork-demo-requests') || '[]');
-      saved.push({ ...data, savedAt: new Date().toISOString() });
-      localStorage.setItem('ownwork-demo-requests', JSON.stringify(saved));
-      say('Server unreachable. Saved in this browser only. Nothing was sent.', 'err');
-    } catch (storageError) {
-      say('Server unreachable, and this browser could not save it. Please try again later.', 'err');
-    }
+    say('Server unreachable. Nothing was sent and nothing was saved. Your details are still in the form; please try again.', 'err');
     sending = false;
     return;
   }
