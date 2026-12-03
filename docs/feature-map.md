@@ -1,4 +1,25 @@
-# CTM feature map
+# Feature map
+
+Two things live in this repo. The Ownwork sales site is first; the CTM CRM follows below.
+
+## Ownwork site (`site/`)
+
+| I want to… | Where | What I can verify |
+| --- | --- | --- |
+| See the pitch | `/` Own your AI workforce | `npm test` checks every link, anchor and image on the page. |
+| Understand how it works | How it works | Memory graph, model router, learning loop and the 16 teams. |
+| See what's different | Nine features | Earned autonomy, privacy routing, exit button, playbooks, ROI ledger, replay, Monday briefing, org-chart mirror, shadow mode. |
+| See what I own | Security and ownership | Exit button, audit log, privacy routing. |
+| See prices | Pricing | Indicative setup, managed and fine-tuned models prices, marked as not a quote. |
+| Look at the product | Demo | Six image slots in `site/img/`: inbox, departments, graph, router-log, eval, roi. Replace the placeholder PNGs with the same names. |
+| Ask for a demo | Book a demo form | Posts to `api/demo.py`. It validates and stores the request. It never emails anyone. |
+| See the site as a picture | `proof/site.png`, `proof/site-mobile.png` | Written by `python3 scripts/site_check.py`. |
+
+Pitch material: `pitch/EXPERTS.md` (for consultants), `pitch/targets.csv` (50 public targets), `pitch/outreach.md` (drafts, all unsent), `pitch/PREVIEW.md` (preview link).
+
+Hosting: `/` is the site. The CTM app keeps its own paths and its start page is at `/crm`.
+
+## CTM CRM
 
 | I want to… | Where to go | What I can verify |
 | --- | --- | --- |
