@@ -55,6 +55,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.admit():
             return
         path = urlsplit(self.path).path
+        if path in ('/crm', '/crm/'):  # the CRM lives here because / is the Ownwork site
+            path = '/index.html'
         if path == '/api/workspace':
             try:
                 self.json(200, state(self.database()))
