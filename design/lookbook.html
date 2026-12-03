@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ownwork lookbook: pick a direction</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;background:#0b0b0f;color:#eee;padding:48px 24px 96px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:34px;letter-spacing:-.02em}
+.sub{color:#9aa;margin:8px 0 40px}
+.opt{margin-bottom:56px}
+.opt h2{font-size:20px;display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.opt h2 b{background:#fff;color:#000;border-radius:6px;padding:2px 10px;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:#9aa;font-size:14px;margin:6px 0 16px}
+.sw{display:inline-flex;gap:4px;vertical-align:middle}.sw i{width:18px;height:18px;border-radius:50%;border:1px solid #fff3}
+.hero{border-radius:18px;overflow:hidden;min-height:430px;position:relative;padding:28px 40px}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:56px}
+.nav span:last-child{display:flex;gap:20px;align-items:center}
+.pick{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #fff4;background:transparent;color:#fff;border-radius:999px;padding:8px 18px}
+button.on{background:#fff;color:#000}
+.pc{color:#9aa;font-size:14px}.pc em{font-style:normal;color:#cfd}
+/* A black glow */
+.A{background:#000;color:#f5f6fa;font-family:-apple-system,"SF Pro Display",sans-serif}
+.A:before{content:"";position:absolute;width:640px;height:640px;left:-160px;top:-260px;background:radial-gradient(circle,#2a35ff,transparent 62%);opacity:.8;filter:blur(60px)}
+.A:after{content:"";position:absolute;right:-120px;top:60px;width:420px;height:420px;background-image:radial-gradient(#7b93ff 1.4px,transparent 1.6px);background-size:14px 14px;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);opacity:.7}
+.A>*{position:relative;z-index:1}
+.A h3{font-size:64px;line-height:1.02;letter-spacing:-.035em;max-width:640px;font-weight:600}
+.A h3 u{text-decoration:none;color:#5b7cff}
+.A p{color:#ffffffa3;max-width:480px;margin:18px 0 26px;font-size:18px}
+.A .cta{display:inline-block;background:#2f5bff;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600}
+.A .cta2{margin-left:12px;color:#ffffffa3}
+.A .bot{position:absolute;right:56px;bottom:36px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9bb0ff 40%,#2f5bff);box-shadow:0 0 60px #2f5bff;z-index:2}
+.A .bot:after{content:"";position:absolute;left:24px;top:32px;width:38px;height:14px;border-radius:8px;background:#05093a}
+.A .say{position:absolute;right:160px;bottom:96px;background:#0d1140;border:1px solid #5b7cff55;border-radius:14px;padding:8px 14px;font-size:13px;color:#cdd6ff;z-index:2}
+/* B paper deed */
+.B{background:#f1ebdd;color:#1b1712;font-family:Georgia,"Iowan Old Style",serif}
+.B .nav{font-family:-apple-system,sans-serif}
+.B h3{font-size:52px;line-height:1.04;letter-spacing:-.02em;font-weight:500;max-width:430px}
+.B p{font-family:-apple-system,sans-serif;color:#5b5446;max-width:430px;margin:18px 0 26px;font-size:17px}
+.B .cta{font-family:-apple-system,sans-serif;display:inline-block;background:#1b1712;color:#f1ebdd;padding:12px 22px;border-radius:4px;font-weight:600}
+.B .deed{position:absolute;right:44px;top:70px;width:380px;background:#fffdf6;border:1px solid #1b171233;padding:26px 28px;box-shadow:6px 8px 0 #1b17121a;transform:rotate(2deg);font-size:14px}
+.B .deed h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-family:-apple-system,sans-serif;color:#7a705c;margin-bottom:10px}
+.B .deed li{list-style:none;display:flex;justify-content:space-between;border-bottom:1px dotted #1b171244;padding:7px 0;font-size:15px}
+.B .deed li s{text-decoration:none;color:#9a2a1a;font-family:ui-monospace,monospace;font-size:12px}
+.B .stamp{position:absolute;right:30px;bottom:-14px;border:3px solid #b3281a;color:#b3281a;font-family:-apple-system,sans-serif;font-weight:800;letter-spacing:.14em;padding:6px 14px;transform:rotate(-9deg);font-size:15px;border-radius:4px;background:#fffdf6cc}
+/* C console */
+.C{background:#08090a;color:#d7dbd8;font-family:ui-monospace,"SF Mono",Menlo,monospace;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px}
+.C h3{font:600 52px/1.05 -apple-system,sans-serif;letter-spacing:-.03em;max-width:520px}
+.C h3 u{text-decoration:none;color:#5cf2a0}
+.C p{color:#8a918c;max-width:440px;margin:16px 0 24px;font-size:14px}
+.C .cta{display:inline-block;background:#5cf2a0;color:#04120a;padding:10px 18px;border-radius:6px;font-weight:700;font-size:14px}
+.C .term{position:absolute;right:36px;top:70px;width:470px;background:#0f1211;border:1px solid #5cf2a033;border-radius:10px;font-size:12.5px;padding:14px 16px;line-height:1.7;box-shadow:0 20px 60px #5cf2a014}
+.C .term div{white-space:nowrap}.C .g{color:#5cf2a0}.C .d{color:#6b736e}.C .a{color:#f2c75c}
+/* D bento light */
+.D{background:linear-gradient(180deg,#fafaff,#eef0ff);color:#12122a;font-family:-apple-system,"SF Pro Display",sans-serif}
+.D h3{font-size:56px;line-height:1.04;letter-spacing:-.035em;font-weight:650;max-width:520px}
+.D h3 u{text-decoration:none;background:linear-gradient(90deg,#5b3dff,#ff6a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.D p{color:#555a7a;max-width:430px;margin:16px 0 24px;font-size:17px}
+.D .cta{display:inline-block;background:#12122a;color:#fff;padding:12px 22px;border-radius:12px;font-weight:600}
+.D .bento{position:absolute;right:36px;top:60px;width:470px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.D .bento div{background:#fff;border:1px solid #12122a14;border-radius:18px;padding:16px;font-size:13px;box-shadow:0 6px 24px #5b3dff12}
+.D .bento b{display:block;font-size:30px;letter-spacing:-.03em}
+.D .bento .w{grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap}
+.D .bento .w span{background:#eef0ff;border-radius:99px;padding:4px 10px;font-size:12px}
+.note{margin-top:60px;border-top:1px solid #fff2;padding-top:24px;color:#9aa;font-size:14px}
+.note h3{color:#eee;margin-bottom:8px}
+#out{white-space:pre-wrap;background:#14141a;border-radius:10px;padding:14px;color:#cfd;font:13px ui-monospace,monospace;margin-top:12px;min-height:50px}
+@media(max-width:1100px){.hero{padding:20px}.hero h3{font-size:40px!important}.deed,.term,.bento,.bot,.say{position:static!important;width:auto!important;margin-top:24px;transform:none!important}}
+</style></head><body><div class="wrap">
+<h1>Ownwork lookbook</h1>
+<p class="sub">Four directions. Each hero is a live mock of the same page. Click one (or mix) at the bottom.</p>
+
+<section class="opt"><h2><b>A</b> Black Glow <span class="pc">from your own site</span></h2>
+<div class="meta"><span>Black + blue glow, pink only at the CTA end</span><span>SF font, no italics</span><span class="sw"><i style="background:#000"></i><i style="background:#2f5bff"></i><i style="background:#ff3d9a"></i></span></div>
+<div class="hero A"><div class="nav"><span><b>ownwork</b></span><span><span>How</span><span>Pricing</span><span>Exit</span></span></div>
+<h3>Own your <u>AI workforce.</u></h3><p>16 department agent teams, running on your machines, training on your approvals.</p><a class="cta">Book a demo</a><span class="cta2">See the exit button →</span>
+<div class="say">"Yes, you can leave. Take everything."</div><div class="bot"></div></div>
+<div class="pc" style="margin-top:10px"><em>Memorable:</em> the round robot roasts each section and follows the cursor; dot-grid replaces the dot portrait. <em>Risk:</em> reads as personal brand, less as enterprise.</div>
+<div class="pick"><button data-p="A">Pick A</button></div></section>
+
+<section class="opt"><h2><b>B</b> Paper Deed <span class="pc">most unique</span></h2>
+<div class="meta"><span>Warm paper, ink, one red stamp</span><span>Serif display + sans body</span><span class="sw"><i style="background:#f1ebdd"></i><i style="background:#1b1712"></i><i style="background:#b3281a"></i></span></div>
+<div class="hero B"><div class="nav"><span><b>Ownwork</b></span><span><span>How</span><span>Pricing</span><span>Exit</span></span></div>
+<h3>Your AI workforce, with the deed in your name.</h3><p>Models, memory, agents and audit log belong to you. Walk away with all of it, any day.</p><a class="cta">Book a demo</a>
+<div class="deed"><h4>Deed of ownership</h4><ul><li>Models <s>EXPORTABLE</s></li><li>Memory graph <s>EXPORTABLE</s></li><li>16 agent teams <s>EXPORTABLE</s></li><li>Audit log <s>EXPORTABLE</s></li></ul></div><div class="stamp">YOURS</div></div>
+<div class="pc" style="margin-top:10px"><em>Memorable:</em> ownership shown as a physical document. Nobody in AI looks like this. <em>Risk:</em> less "techy"; needs strong product screenshots lower down.</div>
+<div class="pick"><button data-p="B">Pick B</button></div></section>
+
+<section class="opt"><h2><b>C</b> Ops Console</h2>
+<div class="meta"><span>Near-black grid, one green</span><span>Mono details, sans headlines</span><span class="sw"><i style="background:#08090a"></i><i style="background:#5cf2a0"></i><i style="background:#f2c75c"></i></span></div>
+<div class="hero C"><div class="nav"><span><b>ownwork_</b></span><span><span>how</span><span>pricing</span><span>exit</span></span></div>
+<h3>An AI workforce you <u>run</u>, not rent.</h3><p>Private work on local models. Hard work to Claude after a privacy filter. Every call logged.</p><a class="cta">Book a demo</a>
+<div class="term"><div class="d">$ ownwork router --live</div><div>finance/invoice-77 &nbsp;<span class="g">local</span> &nbsp;pii=blocked</div><div>legal/nda-review &nbsp;&nbsp;&nbsp;<span class="a">claude</span> &nbsp;filtered</div><div>hr/policy-query &nbsp;&nbsp;&nbsp;<span class="g">local</span> &nbsp;trust 0.91</div><div class="d">$ ownwork export --all</div><div class="g">bundle ready: models, memory, agents, audit</div></div></div>
+<div class="pc" style="margin-top:10px"><em>Memorable:</em> the live router log is the hero. <em>Risk:</em> feels like a dev tool; mid-size ops buyers may bounce.</div>
+<div class="pick"><button data-p="C">Pick C</button></div></section>
+
+<section class="opt"><h2><b>D</b> Bento Light <span class="pc">21st.dev style</span></h2>
+<div class="meta"><span>Soft light, violet to pink accent</span><span>Rounded bento cards, big numbers</span><span class="sw"><i style="background:#eef0ff"></i><i style="background:#5b3dff"></i><i style="background:#ff6a9a"></i></span></div>
+<div class="hero D"><div class="nav"><span><b>Ownwork</b></span><span><span>How</span><span>Pricing</span><span>Exit</span></span></div>
+<h3>An AI workforce <u>you own.</u></h3><p>Sixteen teams, one memory graph, models that get better on your data.</p><a class="cta">Book a demo</a>
+<div class="bento"><div><b>16</b>agent teams</div><div><b>1 click</b>to export it all</div><div class="w"><span>Finance</span><span>Legal</span><span>HR</span><span>Sales</span><span>Support</span><span>IT</span><span>+10</span></div></div></div>
+<div class="pc" style="margin-top:10px"><em>Memorable:</em> clean and familiar to SaaS buyers. <em>Risk:</em> safest, so least distinct; looks like every 2026 AI site.</div>
+<div class="pick"><button data-p="D">Pick D</button></div></section>
+
+<div class="note"><h3>Your pick</h3>
+<div class="pc">Choose one or more. Mixing works, e.g. B hero + A robot + C router log as the product section.</div>
+<div class="pick"><button id="copy">Copy my picks</button></div><div id="out">Nothing picked yet.</div></div>
+</div>
+<script>
+const picks=new Set(JSON.parse(localStorage.getItem('ownwork-lookbook')||'[]'));
+const names={A:'Black Glow',B:'Paper Deed',C:'Ops Console',D:'Bento Light'};
+function draw(){document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',picks.has(b.dataset.p)));
+document.getElementById('out').textContent=picks.size?'Ownwork site direction: '+[...picks].map(p=>p+' ('+names[p]+')').join(' + '):'Nothing picked yet.';
+localStorage.setItem('ownwork-lookbook',JSON.stringify([...picks]))}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picks.has(b.dataset.p)?picks.delete(b.dataset.p):picks.add(b.dataset.p);draw()});
+document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(document.getElementById('out').textContent);
+draw();
+</script></body></html>
